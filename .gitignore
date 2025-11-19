@@ -1,0 +1,16 @@
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+.env
+venv/
+.venv/
+*.swp
+*.swo
+.DS_Store
+cdk.out/
+.cdk.staging/
+lib/
+include/
+bin/
