@@ -1,0 +1,18 @@
+name: sample-cdk-app
+region: nyc3
+services:
+  - name: api
+    github:
+      repo: MrDiggles2/sample-cdk-app
+      branch: do-deploy-app-platform-1773686129
+      deploy_on_push: true
+    source_dir: app
+    dockerfile_path: app/Dockerfile
+    build_command: pip install -r requirements.txt
+    run_command: gunicorn --bind 0.0.0.0:$PORT app:app
+    http_port: 8080
+    instance_size_slug: basic-xxs
+    instance_count: 1
+databases:
+  - name: sample-cdk-app-db
+    engine: PG
