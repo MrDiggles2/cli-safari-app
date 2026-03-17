@@ -1,0 +1,33 @@
+name: sample-cdk-app
+region: nyc3
+services:
+  - name: api
+    github:
+      repo: MrDiggles2/sample-cdk-app
+      branch: do-deploy-app-platform-1773768639
+      deploy_on_push: true
+    source_dir: app
+    dockerfile_path: app/Dockerfile
+    http_port: 5000
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    envs:
+      - key: DB_USER
+        scope: RUN_AND_BUILD_TIME
+        value: postgres
+      - key: DB_PASSWORD
+        scope: RUN_AND_BUILD_TIME
+        type: SECRET
+        value: CHANGE_ME
+      - key: DB_HOST
+        scope: RUN_AND_BUILD_TIME
+        value: localhost
+      - key: DB_PORT
+        scope: RUN_AND_BUILD_TIME
+        value: '5432'
+      - key: DB_NAME
+        scope: RUN_AND_BUILD_TIME
+        value: counter_db
+databases:
+  - name: sample-cdk-app-db
+    engine: PG
