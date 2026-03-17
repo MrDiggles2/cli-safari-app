@@ -1,0 +1,66 @@
+name: sample-cdk-app
+region: nyc3
+services:
+  - name: api
+    github:
+      repo: MrDiggles2/sample-cdk-app
+      branch: do-deploy-app-platform-1773769375
+      deploy_on_push: true
+    source_dir: app
+    dockerfile_path: app/Dockerfile
+    http_port: 5000
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.DATABASE_URL}
+      - key: DB_USER
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.USERNAME}
+      - key: DB_PASSWORD
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.PASSWORD}
+      - key: DB_HOST
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.HOSTNAME}
+      - key: DB_PORT
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.PORT}
+      - key: DB_NAME
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.DATABASE}
+jobs:
+  - name: api-migrate
+    kind: PRE_DEPLOY
+    github:
+      repo: MrDiggles2/sample-cdk-app
+      branch: do-deploy-app-platform-1773769375
+      deploy_on_push: true
+    run_command: python -c "from app import app, db; app.app_context().__enter__(); db.create_all()"
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    source_dir: app
+    dockerfile_path: app/Dockerfile
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.DATABASE_URL}
+      - key: DB_USER
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.USERNAME}
+      - key: DB_PASSWORD
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.PASSWORD}
+      - key: DB_HOST
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.HOSTNAME}
+      - key: DB_PORT
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.PORT}
+      - key: DB_NAME
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-cdk-app-db.DATABASE}
+databases:
+  - name: sample-cdk-app-db
+    engine: PG
